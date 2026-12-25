@@ -3,4 +3,4 @@ $("showPassword").addEventListener("change",e=>$("password").type=e.target.check
 $("forgotPassword").addEventListener("click",e=>{e.preventDefault();alert("Password recovery demo. Please contact the project administrator to reset your password.");});
 $("googleLogin").addEventListener("click",()=>alert("Google sign-in UI demo. Real Google login requires Google OAuth configuration and a backend."));
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(email==="admin@evote.com"&&password==="Admin@123"){setData("sv_user",{name:"Administrator",email,role:"admin"});location.href="admin-dashboard.html";return;}const found=getData("sv_users",[]).find(x=>x.email===email&&x.password===password);if(!found){alert("Account not found or password incorrect. Please sign up first.");return;}setData("sv_pending",found);location.href="otp.html";});
-</script></body></html>
+</script><script src="script.js"></script></body></html>
